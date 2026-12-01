@@ -1,0 +1,577 @@
+/* ---------------- Panggung ---------------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 36%, #75111a 0%, var(--stage) 52%, var(--stage-deep) 100%);
+  color: var(--cream);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage.is-dragging {
+  cursor: grabbing;
+}
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  translate: calc(var(--px, 0) * var(--d, 20) * 1px) calc(var(--py, 0) * var(--d, 20) * 1px);
+  transition: translate 400ms var(--ease-out);
+}
+
+.blob--a {
+  --d: -26;
+  width: 70vmax;
+  height: 70vmax;
+  left: -20vmax;
+  top: -26vmax;
+  background: radial-gradient(closest-side, rgb(190 60 70 / 0.5), transparent);
+}
+
+.blob--b {
+  --d: 30;
+  width: 60vmax;
+  height: 60vmax;
+  right: -18vmax;
+  bottom: -24vmax;
+  background: radial-gradient(closest-side, rgb(120 20 32 / 0.8), transparent);
+}
+
+.blob--c {
+  --d: -14;
+  width: 36vmax;
+  height: 36vmax;
+  right: 14vmax;
+  top: 6vmax;
+  background: radial-gradient(closest-side, rgb(233 184 189 / 0.16), transparent);
+}
+
+/* ---------------- Chrome atas dan bawah ---------------- */
+.top-ui {
+  position: absolute;
+  z-index: 30;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: chrome-in var(--scene-900) var(--ease-out) 500ms both;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+
+.brand-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--cream) 80%, transparent);
+}
+
+.toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.pager {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  animation: chrome-up var(--scene-900) var(--ease-out) 600ms both;
+}
+
+.pager-label {
+  min-width: 96px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pager-progress {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 3px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.pager-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  transform-origin: left center;
+  transform: scaleX(var(--prog, 0));
+  transition: transform var(--scene-600) var(--ease-out);
+}
+
+/* Petunjuk pertama: chevron tepi kanan bergeser tiga kali, teks petunjuk di pager. */
+.show-hint .edge-zone--next .edge-chevron {
+  opacity: 1;
+  transform: none;
+  animation: nudge 1600ms var(--ease-out) 1800ms 3 both;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: -10px 0;
+  }
+}
+
+@keyframes chrome-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chrome-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- Buku ---------------- */
+.book-area {
+  position: absolute;
+  inset: 0;
+}
+
+.scaler {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 6px);
+  perspective: 2600px;
+  transform: translate(-50%, -50%) translate(var(--panx, 0px), var(--pany, 0px)) scale(calc(var(--s) * var(--z, 1)));
+  transition: transform var(--m-300) var(--ease-out);
+}
+
+.is-zoomed .scaler {
+  transition: transform var(--m-150) linear;
+}
+
+.scaler::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: -34px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * -1.6deg)) rotateY(calc(var(--px, 0) * 2.4deg));
+  transition: transform var(--m-300) var(--ease-out);
+  animation: book-in var(--scene-1400) var(--ease-out) both;
+}
+
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotateX(16deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.base-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 790px;
+}
+
+.leaf {
+  --flip: var(--scene-900);
+  position: absolute;
+  left: 560px;
+  top: 0;
+  width: 560px;
+  height: 790px;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--p) * -180deg));
+  transition: --p var(--flip) var(--ease-flip) var(--delay, 0ms);
+}
+
+.leaf.is-dragging {
+  transition: none;
+}
+
+.leaf--single {
+  left: 0;
+  transform: rotateY(calc(var(--p) * -100deg));
+  opacity: calc(1 - max(0, var(--p) - 0.8) * 5);
+  --flip: 700ms;
+}
+
+.leaf.is-gone {
+  visibility: hidden;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: transparent;
+}
+
+.face--back {
+  transform: rotateY(180deg);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.shade--front {
+  background: linear-gradient(90deg, rgb(24 4 6 / 0), rgb(24 4 6 / 0.7));
+  opacity: calc(sin(var(--p) * 180deg) * 0.8);
+}
+
+.shade--back {
+  background: linear-gradient(270deg, rgb(24 4 6 / 0), rgb(24 4 6 / 0.7));
+  opacity: calc(sin(var(--p) * 180deg) * 0.8);
+}
+
+/* Zona tepi: ketuk untuk membalik. Bagian dalam halaman bebas untuk interaksi. */
+.edge-zone {
+  position: absolute;
+  top: 0;
+  z-index: 500;
+  width: 56px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+}
+
+[data-mode="single"] .edge-zone {
+  width: 48px;
+}
+
+.edge-zone--prev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 6px;
+}
+
+.edge-zone--next {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+
+.edge-zone:disabled {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.edge-chevron {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(42 15 17 / 0.5);
+  color: var(--cream);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--m-150) var(--ease-out),
+    transform var(--m-150) var(--ease-out);
+}
+
+.edge-zone:hover .edge-chevron {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- Daftar halaman ---------------- */
+.toc {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  visibility: hidden;
+  transition: visibility 0s linear var(--m-200);
+}
+
+.toc.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.toc-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(20 3 5 / 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity var(--m-200) var(--ease-in);
+}
+
+.toc.is-open .toc-scrim {
+  opacity: 1;
+  transition-timing-function: var(--ease-out);
+}
+
+.toc-panel {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px;
+  border-radius: 28px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity var(--m-200) var(--ease-in),
+    transform var(--m-200) var(--ease-in);
+}
+
+.toc.is-open .toc-panel {
+  opacity: 1;
+  transform: none;
+  transition-timing-function: var(--ease-out);
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.toc-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-tile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.07);
+  text-align: left;
+  transition:
+    transform var(--m-150) var(--ease-out),
+    background-color var(--m-150) var(--ease-out);
+}
+
+.toc-tile:hover {
+  background: rgb(255 255 255 / 0.15);
+  transform: translateY(-2px);
+}
+
+.toc-tile[aria-current="true"] {
+  border-color: var(--cream);
+  background: rgb(255 255 255 / 0.18);
+}
+
+.toc-mini {
+  grid-row: 1 / 3;
+  display: flex;
+  gap: 2px;
+}
+
+.toc-mini-page {
+  width: 24px;
+  height: 34px;
+  border-radius: 3px 1px 1px 3px;
+  background: var(--paper);
+}
+
+.toc-mini-page:last-child {
+  border-radius: 1px 3px 3px 1px;
+}
+
+.toc-mini-page--cherry {
+  background: var(--burgundy);
+}
+
+.toc-mini-page--dark {
+  background: var(--brown);
+}
+
+.toc-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.toc-pages {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--cream) 78%, transparent);
+}
+
+/* ---------------- Pemuat ---------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: radial-gradient(120% 90% at 50% 36%, #75111a 0%, var(--stage) 52%, var(--stage-deep) 100%);
+  color: var(--cream);
+}
+
+.loader-book {
+  display: flex;
+  gap: 3px;
+  perspective: 800px;
+}
+
+.loader-page {
+  width: 92px;
+  height: 130px;
+  border-radius: 6px 2px 2px 6px;
+  background: linear-gradient(90deg, #efe6d8, var(--paper));
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.7);
+}
+
+.loader-page:last-child {
+  border-radius: 2px 6px 6px 2px;
+  background: linear-gradient(270deg, #efe6d8, var(--paper));
+}
+
+.loader-bar {
+  width: 180px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  transform-origin: left center;
+  transform: scaleX(var(--prog, 0));
+  transition: transform var(--m-300) var(--ease-out);
+}
+
+.loader-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------------- Responsif chrome ---------------- */
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-script {
+    font-size: 26px;
+  }
+
+  .toc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .top-ui,
+  .pager {
+    animation: none;
+  }
+}
