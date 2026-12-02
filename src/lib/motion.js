@@ -4,8 +4,7 @@ export function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-// Hitung naik untuk angka grafik. Tanpa penjaga berbasis ref (ref bertahan melewati
-// cleanup StrictMode dan membuat angka macet di 0).
+// Hitung naik untuk angka grafik.
 export function useCountUp(target, active, duration = 1400) {
   const [value, setValue] = useState(() => (prefersReducedMotion() ? target : 0))
   useEffect(() => {
@@ -30,8 +29,32 @@ export function useCountUp(target, active, duration = 1400) {
   return value
 }
 
+// Deteksi kemunculan elemen di viewport untuk animasi scroll yang halus dan satu kali tampil.
+export function useInView(ref, threshold = 0.12) {
+  const [visible, setVisible] = useState(() => prefersReducedMotion())
+  useEffect(() => {
+    if (visible) return undefined
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return undefined
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true)
+          io.disconnect()
+        }
+      },
+      { threshold, rootMargin: '0px 0px -6% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref, threshold, visible])
+  return visible
+}
+
 // Posisi pointer relatif (-1..1) ke variabel CSS --px/--py pada elemen target.
-// Dipakai paralaks latar, kemiringan buku, dan elemen gunting.
 export function usePointerVars(ref) {
   useEffect(() => {
     const el = ref.current
@@ -42,6 +65,7 @@ export function usePointerVars(ref) {
       frame = 0
       if (!last) return
       const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) return
       const x = ((last.clientX - r.left) / r.width) * 2 - 1
       const y = ((last.clientY - r.top) / r.height) * 2 - 1
       el.style.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3))

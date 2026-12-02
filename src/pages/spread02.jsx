@@ -1,43 +1,52 @@
 import { useMemo, useState } from 'react'
 import Cut from '../ui/Cut'
 import { IconNext, IconPrev } from '../ui/Icons'
+import SectionWrap from '../shell/SectionWrap'
 import { COPY, COUPLE } from '../content'
 import { MONTHS_ID, WEEKDAYS_ID, formatDate, monthMatrix, relationStats } from '../lib/dates'
 import { useCountUp } from '../lib/motion'
 
 const D = (ms) => ({ '--d': `${ms}ms` })
+const POU_META = { n: 3, tone: 'cream', label: 'Pages of us' }
+const CAL_META = { n: 4, tone: 'cream', label: 'Kalender' }
 
-// ---- Halaman 3: "Pages of us" ----
+// ---- Bagian 2a: "Pages of us" ----
 export function P03() {
   return (
-    <div className="pg pg-pou">
-      <div className="stitch-frame" aria-hidden="true" />
-      <h2 className="script pou-title">
-        <span className="pou-word a-write" style={D(150)}>
-          {COPY.pagesOfUs.title[0]}
-        </span>
-        <span className="pou-word a-write" style={D(650)}>
-          {COPY.pagesOfUs.title[1]}
-        </span>
-      </h2>
-      <p className="pou-line a-rise" style={D(1300)}>
-        <span className="u-line">{COPY.pagesOfUs.line}</span>
-      </p>
-      <Cut name="tulips-cut" className="pou-flower a-rise" style={D(800)} />
-      <Cut name="bow" className="pou-bow a-pop" style={D(1500)} />
-    </div>
+    <SectionWrap page={POU_META} className="surface-paper sheet sheet--pou">
+      {() => (
+        <div className="pou-inner">
+          <div className="stitch-frame" aria-hidden="true" />
+          <Cut name="bow" className="pou-bow a-pop" style={D(300)} />
+          <div className="pou-body">
+            <h2 className="script pou-title">
+              <span className="pou-word a-write" style={D(120)}>
+                {COPY.pagesOfUs.title[0]}
+              </span>
+              <span className="pou-word a-write" style={D(360)}>
+                {COPY.pagesOfUs.title[1]}
+              </span>
+            </h2>
+            <p className="pou-line a-rise" style={D(560)}>
+              <span className="u-line">{COPY.pagesOfUs.line}</span>
+            </p>
+          </div>
+          <Cut name="tulips-cut" className="pou-flower a-rise" style={D(420)} />
+        </div>
+      )}
+    </SectionWrap>
   )
 }
 
-// ---- Halaman 4: kalender interaktif. Hati di 28 April, tanda kecil di 14 Februari. ----
+// ---- Bagian 2b: kalender interaktif. Hati di 28 April, tanda kecil di 14 Februari. ----
 const MIN = { y: 2025, m: 4 }
 const MAX = { y: 2027, m: 12 }
 
-export function P04({ active }) {
+function CalendarBody({ active }) {
   const stats = useMemo(() => relationStats(), [])
   const [ym, setYm] = useState({ y: COUPLE.anniversary.y, m: COUPLE.anniversary.m })
   const [swapped, setSwapped] = useState(false)
-  const days = useCountUp(stats.total, active, 1600)
+  const days = useCountUp(stats.total, active, 1500)
   const cells = monthMatrix(ym.y, ym.m)
   const idx = ym.y * 12 + ym.m
   const canPrev = idx > MIN.y * 12 + MIN.m
@@ -50,18 +59,18 @@ export function P04({ active }) {
   const isToday = (d) => d && ym.y === stats.today.y && ym.m === stats.today.m && d === stats.today.d
   const isAnn = (d) => d && ym.m === COUPLE.anniversary.m && d === COUPLE.anniversary.d && ym.y >= COUPLE.anniversary.y
   const isVal = (d) => d && ym.m === COUPLE.valentine.m && d === COUPLE.valentine.d
+
   return (
-    <div className="pg pg-cal">
-      <div className="stitch-band stitch-band--top" aria-hidden="true" />
-      <div className="stitch-band stitch-band--bottom" aria-hidden="true" />
-      <div className="cal-head a-rise" style={D(150)}>
-        <button type="button" className="cal-nav" data-no-flip onClick={() => move(-1)} disabled={!canPrev} aria-label="Bulan sebelumnya">
+    <div className="cal-inner">
+      <div className="stitch-band" aria-hidden="true" />
+      <div className="cal-head a-rise" style={D(120)}>
+        <button type="button" className="cal-nav" onClick={() => move(-1)} disabled={!canPrev} aria-label="Bulan sebelumnya">
           <IconPrev />
         </button>
         <h2 className="script cal-month" aria-live="polite">
           {MONTHS_ID[ym.m - 1]} <span className="cal-year figures">{ym.y}</span>
         </h2>
-        <button type="button" className="cal-nav" data-no-flip onClick={() => move(1)} disabled={!canNext} aria-label="Bulan berikutnya">
+        <button type="button" className="cal-nav" onClick={() => move(1)} disabled={!canNext} aria-label="Bulan berikutnya">
           <IconNext />
         </button>
       </div>
@@ -89,13 +98,31 @@ export function P04({ active }) {
           </span>
         ))}
       </div>
-      <p className="cal-note a-rise" style={D(900)}>
+      <p className="cal-note a-rise" style={D(520)}>
         <span className="figures cal-count" aria-hidden="true">{days}</span>
         <span className="sr-only">{stats.total}</span> hari sejak {formatDate(COUPLE.anniversary)}
       </p>
-      <p className="cal-legend a-rise" style={D(1100)} aria-hidden="true">
+      <p className="cal-legend a-rise" style={D(620)} aria-hidden="true">
         <span className="legend-dot legend-dot--ann" /> anniversary <span className="legend-dot legend-dot--val" /> Valentine
       </p>
+      <div className="stitch-band" aria-hidden="true" />
+    </div>
+  )
+}
+
+export function P04() {
+  return (
+    <SectionWrap page={CAL_META} className="surface-paper sheet sheet--cal">
+      {(active) => <CalendarBody active={active} />}
+    </SectionWrap>
+  )
+}
+
+export function Ch02() {
+  return (
+    <div className="duo-grid duo-grid--pou">
+      <P03 />
+      <P04 />
     </div>
   )
 }

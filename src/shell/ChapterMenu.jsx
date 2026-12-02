@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import { SPREAD_TITLES } from '../content'
 import { IconClose } from '../ui/Icons'
 
-// Daftar halaman: dialog kaca. Fokus masuk ke tombol Tutup, Tab berputar di dalam,
-// Escape menutup (tidak diblok animasi), fokus kembali ke pemicu.
-export default function Toc({ open, current, onPick, onClose, tones }) {
+// Dialog kaca daftar bagian (11 bagian = 22 momen).
+// Jebakan Tab, Escape menutup, fokus kembali ke pemicu.
+export default function ChapterMenu({ open, current, tones, onPick, onClose }) {
   const ref = useRef(null)
   const closeRef = useRef(null)
 
@@ -40,10 +40,10 @@ export default function Toc({ open, current, onPick, onClose, tones }) {
 
   return (
     <div className={open ? 'toc is-open' : 'toc'} aria-hidden={!open} inert={!open}>
-      <button type="button" className="toc-scrim" tabIndex={-1} aria-label="Tutup daftar halaman" onClick={onClose} />
-      <div className="toc-panel glass glass--dark" role="dialog" aria-modal="true" aria-label="Daftar halaman" ref={ref}>
+      <button type="button" className="toc-scrim" tabIndex={-1} aria-label="Tutup daftar bagian" onClick={onClose} />
+      <div className="toc-panel glass" role="dialog" aria-modal="true" aria-label="Daftar bagian" ref={ref}>
         <div className="toc-head">
-          <h2 className="toc-title">Daftar halaman</h2>
+          <h2 className="toc-title">Daftar bagian</h2>
           <button type="button" className="tool" ref={closeRef} onClick={onClose} aria-label="Tutup">
             <IconClose />
           </button>
@@ -51,14 +51,19 @@ export default function Toc({ open, current, onPick, onClose, tones }) {
         <ol className="toc-grid">
           {SPREAD_TITLES.map((title, s) => (
             <li key={title}>
-              <button type="button" className="toc-tile" aria-current={current === s ? 'true' : undefined} onClick={() => onPick(s)}>
-                <span className="toc-mini" aria-hidden="true">
-                  <span className={`toc-mini-page toc-mini-page--${tones[s * 2]}`} />
-                  <span className={`toc-mini-page toc-mini-page--${tones[s * 2 + 1]}`} />
+              <button
+                type="button"
+                className="toc-tile"
+                aria-current={current === s ? 'true' : undefined}
+                onClick={() => onPick(s)}
+              >
+                <span className="toc-swatch" aria-hidden="true">
+                  <span className={`toc-dot toc-dot--${tones[s * 2]}`} />
+                  <span className={`toc-dot toc-dot--${tones[s * 2 + 1]}`} />
                 </span>
                 <span className="toc-name">{title}</span>
                 <span className="toc-pages figures">
-                  {s * 2 + 1}–{s * 2 + 2}
+                  Bagian {String(s + 1).padStart(2, '0')}
                 </span>
               </button>
             </li>

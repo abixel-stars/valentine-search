@@ -29,57 +29,60 @@
 }
 
 :root {
-  /* Palet: dibaca dari referensi (panggung ceri tua, halaman krem, halaman burgundy). */
+  /* Palet utama tetap setia ke arah desain Pages of us */
   --stage: #5a0a11;
-  --stage-deep: #2e0408;
+  --stage-deep: #240307;
   --burgundy: #6b1d29;
-  --burgundy-deep: #4a1019;
+  --burgundy-deep: #480e18;
   --paper: #f8f3ea;
-  --paper-shade: #ebe2d3;
+  --paper-warm: #f2e8d7;
+  --paper-shade: #e7dac5;
   --ink: #2b1114;
   --ink-soft: #5a3a3e;
   --cream: #f6e9e3;
   --heart: #b3202c;
   --rose: #e9b8bd;
   --brown: #2a0f11;
+  --brown-deep: #1a0709;
 
   --font-script: "Chorus", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive;
   --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Token motion chrome: hanya 100/150/200/300ms, ease-out masuk, ease-in keluar. */
+  /* Token motion UI & orkestrasi */
   --m-100: 100ms;
   --m-150: 150ms;
   --m-200: 200ms;
   --m-300: 300ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  /* Momen berorkestra (flip halaman, koreografi halaman, intro): pengecualian tercatat. */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --scene-600: 600ms;
-  --scene-900: 900ms;
-  --scene-1400: 1400ms;
-  --ease-flip: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --scene-900: 850ms;
+  --scene-1400: 1200ms;
 }
 
-@property --p {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-html,
-body,
-#root {
-  height: 100%;
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: var(--stage-deep);
 }
 
 body {
   margin: 0;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--stage-deep);
   color: var(--cream);
   font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100%;
 }
 
 .sr-only {
@@ -103,6 +106,7 @@ body {
   width: 0;
   height: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 button {
@@ -116,16 +120,20 @@ button {
   outline-offset: 3px;
 }
 
-.page :focus-visible {
+.tone-cream :focus-visible {
   outline-color: var(--heart);
 }
 
-.page--cherry :focus-visible,
-.page--dark :focus-visible {
+.tone-cherry :focus-visible,
+.tone-dark :focus-visible {
   outline-color: var(--cream);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

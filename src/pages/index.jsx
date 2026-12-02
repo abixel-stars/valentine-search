@@ -1,16 +1,16 @@
-import { P01, P02 } from './spread01'
-import { P03, P04 } from './spread02'
-import { P05, P06 } from './spread03'
-import { P07, P08 } from './spread04'
-import { P09, P10 } from './spread05'
-import { P11, P12 } from './spread06'
-import { P13, P14 } from './spread07'
-import { P15, P16 } from './spread08'
-import { P17, P18 } from './spread09'
-import { P19, P20 } from './spread10'
-import { P21, P22 } from './spread11'
+import { Ch01, P01, P02 } from './spread01'
+import { Ch02, P03, P04 } from './spread02'
+import { Ch03, P05, P06 } from './spread03'
+import { Ch04, P07, P08 } from './spread04'
+import { Ch05, P09, P10 } from './spread05'
+import { Ch06, P11, P12 } from './spread06'
+import { Ch07, P13, P14 } from './spread07'
+import { Ch08, P15, P16 } from './spread08'
+import { Ch09, P17, P18 } from './spread09'
+import { Ch10, P19, P20 } from './spread10'
+import { Ch11, P21, P22 } from './spread11'
 
-// 22 halaman = 11 spread. tone: cream | cherry | dark (warna kertas, seperti di referensi).
+// 22 momen yang disajikan dalam 11 bagian web responsif native.
 const defs = [
   ['cream', 'Sampul', P01], ['cream', 'I love you', P02],
   ['cream', 'Pages of us', P03], ['cream', 'Kalender', P04],
@@ -28,7 +28,8 @@ const defs = [
 export const PAGES = defs.map(([tone, label, Comp], i) => ({
   n: i + 1,
   tone,
-  side: i % 2 === 0 ? 'left' : 'right',
   label,
   Comp,
 }))
+
+export const CHAPTERS = [Ch01, Ch02, Ch03, Ch04, Ch05, Ch06, Ch07, Ch08, Ch09, Ch10, Ch11]

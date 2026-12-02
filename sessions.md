@@ -91,3 +91,25 @@ Meninjau dan mengganti naskah bawaan di `src/content.js` (surat, "kamu dan aku",
 - Tidak disentuh: `api/wish.js`, `vercel.json`, `.env.example`, `.gitignore`.
 - Hasil uji: 146/146 lolos (bagian 6). `vite build` belum dijalankan (bagian 1).
 - Tidak di-deploy, tidak di-push.
+
+### 2026-12-01: Hapus repo lama, ganti buku, deploy GitHub Pages (Joko)
+
+- Perintah Abi (22:08 WIB): repo GitHub valentine hapus aja, gantiin ke yang baru (zip ini), deploy langsung kasih linknya.
+- Repo lama `abixel-stars/valentine-search` (situs Google-search) DIHAPUS via API (204), lalu dibuat ulang dengan nama sama dan diisi penuh proyek ini. Source commit `12ba49eaca7556f20a764bef5caff4e2ae2c7577` (129 file, hanya abixel-stars).
+- `.env.example` DIHAPUS dari tree sebelum push (isinya placeholder saja, tanpa secret) dan baris `!.env.example` dihapus dari `.gitignore`, sesuai perintah Abi sebelumnya. Verifikasi: `.env.example` 404 di main. Tidak ada secret di repo (token/chat id hanya nama env var di `api/wish.js`).
+- Build Vite ASLI dijalankan: `npm install` + `VITE_BASE=/valentine-search/ npm run build`, 0 error, selesai 3.77 dtk (bundle JS 277.45 kB, CSS 52.07 kB, base path `/valentine-search/` benar).
+- Deploy: dist ke branch `gh-pages` commit `2f92edf212773eb72114df216516c86d7dbe741e` (38 file). Pages aktif. LIVE terverifikasi HTTP 200: https://abixel-stars.github.io/valentine-search/ (judul "Pages of us", kalender April 2025, 22 halaman, foto Awa termuat).
+- Batasan sama seperti sebelumnya: di GitHub Pages `/api/wish` tidak jalan, jadi balasan di halaman 21 gagal diam-diam (tanpa pesan gagal ke Awa) dan TIDAK sampai ke Telegram. Pengiriman ke Telegram hanya aktif bila deploy ke Vercel dengan env `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, perlu perintah Abi + token.
+- Zip sumber: `valentine-book.zip`, SHA-256 `c4b7ef2100341dec0e19739f93c02df11a244c8ddce0f5a6a4a100fa1072647d`.
+
+### 2026-12-02: Transformasi dari buku/flipbook ke web editorial interaktif native (v3.0)
+
+- Perintah Abi: web tidak boleh sepenuhnya berbentuk buku; pertahankan isi 22 halaman (teks, foto, dan interaksi), sajikan dalam bentuk web yang terasa native di desktop dan mobile dengan tata letak, animasi, dan tekstur baru yang berkarakter, lanjutkan PRD v2.0 lalu perbarui PRD ke step berikutnya.
+- Dikerjakan:
+  - Mengganti mesin flipbook (`src/book/*`, `src/styles/book.css`, `src/styles/pages*.css`) dengan shell web native (`src/shell/SiteShell.jsx`, `TopNav.jsx`, `ChapterMenu.jsx`, `SectionWrap.jsx`, `Loader.jsx`) yang mendukung scroll alami, scroll-spy 11 bagian, dialog daftar bagian dengan jebakan fokus, dan rail navigasi cepat di desktop lebar.
+  - Merombak 22 momen (`src/pages/spread01.jsx`–`spread11.jsx`, `src/pages/index.jsx`) ke tata letak responsif CSS Grid/Flexbox dan tipografi fluid `clamp()` (`src/styles/sections.css`, `src/styles/sections-b.css`), termasuk kolase kaca panoramik di `Ch10`, adaptasi pita renda/gingham horizontal di ponsel (`P09`), konstelasi persentase (`P06`), papan seret polaroid terukur (`P14`), dan pembungkus penutup responsif (`P22`).
+  - Memperbarui animasi dengan `useInView` (`IntersectionObserver`) di `src/lib/motion.js` dan tekstur berlapis di `src/styles/textures.css` (kertas kapas berlinen, beludru burgundy diagonal, matboard gelap, washi tape, sulaman, sobekan kertas) serta memperbarui `src/styles/base.css`, `src/styles/glass.css`, `src/App.jsx`, `src/main.jsx`, `index.html`.
+  - Memperbarui `PRD_Valentine_Interactive_Book.md` ke Versi 3.0 beserta langkah berikutnya.
+- Tidak disentuh: `src/content.js`, `api/wish.js`, `vercel.json`, dan seluruh foto/aset. Tidak melakukan commit atau push.
+- Verifikasi build: `VITE_BASE=/valentine-search/ npm run build` selesai dengan 0 error (94 modul; CSS 60.65 kB, JS 277.69 kB).
+- Belum dijalankan di sesi ini: skrip QA browser Playwright (`tools/qa/` masih menargetkan selector flipbook v2.0 dan perlu diperbarui pada step berikutnya).

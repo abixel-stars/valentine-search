@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import Book from './book/Book'
-import Loader from './book/Loader'
+import SiteShell from './shell/SiteShell'
+import Loader from './shell/Loader'
 import Defs from './ui/Defs'
 import { AWA, CUT, ALL_IMAGE_URLS } from './assets'
 import { useGlassPointer } from './lib/motion'
 
-// Gambar yang harus siap sebelum buku dibuka (sampul + halaman 2). Sisanya dimuat di latar.
+// Gambar kritis untuk hero pembuka. Sisanya dimuat di latar.
 const CRITICAL = [AWA['awa-01'], CUT.heart, CUT.love, CUT['tulips-cut'], CUT.bow]
 
 function loadImage(url, onDone) {
@@ -43,7 +43,7 @@ export default function App() {
     const timeout = new Promise((r) => setTimeout(r, 3500))
     Promise.race([critical, timeout]).then(() => {
       setReady(true)
-      // sisa gambar dimuat di latar tanpa menahan buku
+      // sisa gambar dimuat di latar tanpa menahan halaman
       ALL_IMAGE_URLS.forEach((u) => {
         const im = new Image()
         im.src = u
@@ -55,7 +55,7 @@ export default function App() {
   return (
     <>
       <Defs />
-      {ready ? <Book /> : showLoader ? <Loader progress={progress} /> : null}
+      {ready ? <SiteShell /> : showLoader ? <Loader progress={progress} /> : null}
     </>
   )
 }

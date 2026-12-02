@@ -1,0 +1,157 @@
+/* =====================================================================
+   Tekstur berkarakter: kertas kapas hangat, beludru burgundy, matboard
+   espresso, sulaman benang, selotip washi, dan pola hati halus.
+   ===================================================================== */
+
+.surface-paper {
+  position: relative;
+  background:
+    radial-gradient(110% 90% at 15% 10%, rgb(255 255 255 / 0.65), transparent 55%),
+    radial-gradient(100% 80% at 88% 92%, rgb(222 204 180 / 0.52), transparent 60%),
+    linear-gradient(165deg, #fbf7f0 0%, var(--paper) 54%, var(--paper-warm) 100%);
+  color: var(--ink);
+  --fg: var(--ink);
+  --accent: #7a1d2b;
+  --line: rgb(122 29 43 / 0.42);
+}
+
+.surface-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(138 96 74 / 0.032) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(138 96 74 / 0.025) 0 1px,
+      transparent 1px 6px
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .62 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.surface-cherry {
+  position: relative;
+  background:
+    radial-gradient(90% 70% at 20% 15%, rgb(164 46 62 / 0.42), transparent 60%),
+    radial-gradient(85% 75% at 85% 85%, rgb(38 4 10 / 0.55), transparent 65%),
+    linear-gradient(150deg, #74202d 0%, var(--burgundy) 48%, var(--burgundy-deep) 100%);
+  color: var(--cream);
+  --fg: var(--cream);
+  --accent: var(--cream);
+  --line: rgb(246 233 227 / 0.5);
+}
+
+.surface-cherry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.36;
+  mix-blend-mode: soft-light;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgb(255 240 234 / 0.06) 0 1px,
+      transparent 1px 5px
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .9  0 0 0 .48 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+}
+
+.surface-dark {
+  position: relative;
+  background:
+    radial-gradient(80% 60% at 50% 18%, rgb(118 28 38 / 0.35), transparent 65%),
+    linear-gradient(165deg, #321215 0%, var(--brown) 52%, var(--brown-deep) 100%);
+  color: var(--cream);
+  --fg: var(--cream);
+  --accent: var(--cream);
+  --line: rgb(246 233 227 / 0.42);
+}
+
+.surface-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .85  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23d)'/></svg>");
+}
+
+.surface-paper > *,
+.surface-cherry > *,
+.surface-dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pola hati tersebar halus untuk latar tekstur */
+.hearts-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><g fill='%23b3202c'><path transform='translate(18 20) scale(.8)' d='M5 9 C5 9 0 5.5 0 2.6 C0 1 1.2 0 2.6 0 C3.6 0 4.5 .6 5 1.5 C5.5 .6 6.4 0 7.4 0 C8.8 0 10 1 10 2.6 C10 5.5 5 9 5 9 Z'/><path transform='translate(96 12) scale(.6)' d='M5 9 C5 9 0 5.5 0 2.6 C0 1 1.2 0 2.6 0 C3.6 0 4.5 .6 5 1.5 C5.5 .6 6.4 0 7.4 0 C8.8 0 10 1 10 2.6 C10 5.5 5 9 5 9 Z'/><path transform='translate(58 66) scale(.7)' d='M5 9 C5 9 0 5.5 0 2.6 C0 1 1.2 0 2.6 0 C3.6 0 4.5 .6 5 1.5 C5.5 .6 6.4 0 7.4 0 C8.8 0 10 1 10 2.6 C10 5.5 5 9 5 9 Z'/><path transform='translate(122 88) scale(.85)' d='M5 9 C5 9 0 5.5 0 2.6 C0 1 1.2 0 2.6 0 C3.6 0 4.5 .6 5 1.5 C5.5 .6 6.4 0 7.4 0 C8.8 0 10 1 10 2.6 C10 5.5 5 9 5 9 Z'/><path transform='translate(14 118) scale(.6)' d='M5 9 C5 9 0 5.5 0 2.6 C0 1 1.2 0 2.6 0 C3.6 0 4.5 .6 5 1.5 C5.5 .6 6.4 0 7.4 0 C8.8 0 10 1 10 2.6 C10 5.5 5 9 5 9 Z'/></g></svg>");
+  background-size: 150px 150px;
+  opacity: 0.24;
+}
+
+.hearts-bg--light {
+  filter: brightness(2.6) saturate(0.6);
+  opacity: 0.16;
+}
+
+/* Selotip washi semi-transparan untuk kesan scrapbook fisik */
+.washi-tape {
+  position: absolute;
+  width: 92px;
+  height: 24px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.14) 0 4px, transparent 4px 8px),
+    rgb(233 184 189 / 0.56);
+  box-shadow: 0 3px 8px -4px rgb(30 6 8 / 0.35);
+  border-inline: 1px dotted rgb(255 255 255 / 0.45);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.washi-tape--cream {
+  background:
+    repeating-linear-gradient(45deg, rgb(122 29 43 / 0.08) 0 3px, transparent 3px 7px),
+    rgb(245 232 212 / 0.72);
+}
+
+/* Sulaman dan garis bawah */
+.stitch-band {
+  height: 18px;
+  width: 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='18'><path d='M4 4 L10 10 M10 4 L4 10 M14 8 L20 14 M20 8 L14 14' stroke='%23b3202c' stroke-width='1.7' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.u-line {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
+}
+
+.u-hand {
+  padding-bottom: 6px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='8' viewBox='0 0 80 8'><path d='M1 5 C10 1 18 7 28 4 S46 2 54 5 S70 6 79 3' fill='none' stroke='%23f6e9e3' stroke-width='1.8' stroke-linecap='round'/></svg>") left bottom / 100% 8px no-repeat;
+}
+
+.tone-cream .u-hand {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='8' viewBox='0 0 80 8'><path d='M1 5 C10 1 18 7 28 4 S46 2 54 5 S70 6 79 3' fill='none' stroke='%237a1d2b' stroke-width='1.8' stroke-linecap='round'/></svg>");
+}
